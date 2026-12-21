@@ -1,31 +1,268 @@
-html {
-  font-size: 14px;
+:root {
+    --bg-main: #0B1B32;
+    --bg-secondary: #0D1E4C;
+    --card-bg: #26415E;
+    --pink: #C48CB3;
+    --light-pink: #E5C9D7;
+    --sky-blue: #83A6CE;
+    --text-main: #f4f7fb;
+    --text-muted: #c7d6e6;
+    --error-bg: rgba(196, 140, 179, 0.16);
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  margin-bottom: 60px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(160deg, var(--bg-main) 0%, var(--bg-secondary) 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.container {
+    width: 92%;
+    max-width: 960px;
+    margin: 0 auto;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.app-header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid rgba(131, 166, 206, 0.25);
+    padding: 1.75rem 0;
+    text-align: center;
+}
+
+.brand-title {
+    color: var(--light-pink);
+    font-size: 2rem;
+    margin-bottom: 0.35rem;
+}
+
+.brand-subtitle {
+    color: var(--sky-blue);
+    font-size: 1rem;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 14px;
+    padding: 1.5rem;
+    border: 1px solid rgba(131, 166, 206, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.section-title {
+    color: var(--light-pink);
+    font-size: 1.25rem;
+    margin-bottom: 0.65rem;
+}
+
+.pattern-desc {
+    color: var(--text-muted);
+    margin-bottom: 1.1rem;
+}
+
+    .pattern-desc code {
+        color: var(--pink);
+        background-color: var(--bg-main);
+        padding: 0.1rem 0.4rem;
+        border-radius: 6px;
+    }
+
+.flow-diagram {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.flow-step {
+    background-color: var(--bg-main);
+    border: 1px solid var(--sky-blue);
+    color: var(--text-main);
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 130px;
+    font-weight: 600;
+}
+
+    .flow-step small {
+        color: var(--pink);
+        font-weight: normal;
+    }
+
+.flow-arrow {
+    color: var(--sky-blue);
+    font-size: 1.35rem;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+    flex: 1;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.form-label {
+    display: block;
+    color: var(--light-pink);
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid rgba(131, 166, 206, 0.4);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-size: 0.98rem;
+}
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--pink);
+    }
+
+.textarea {
+    resize: vertical;
+}
+
+.btn-submit {
+    background-color: var(--pink);
+    color: var(--bg-main);
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+    .btn-submit:hover {
+        opacity: 0.9;
+    }
+
+    .btn-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+.loading-text {
+    color: var(--sky-blue);
+    margin-right: 0.8rem;
+    font-size: 0.95rem;
+}
+
+.result-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.provider-badge {
+    background-color: var(--bg-secondary);
+    color: var(--sky-blue);
+    border: 1px solid var(--sky-blue);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+.result-output {
+    background-color: var(--bg-main);
+    padding: 1rem;
+    border-radius: 10px;
+    border-right: 4px solid var(--sky-blue);
+    white-space: pre-wrap;
+    font-size: 1.05rem;
+}
+
+.error-box {
+    background-color: var(--error-bg);
+    color: var(--light-pink);
+    padding: 1rem;
+    border-radius: 10px;
+    border-right: 4px solid var(--pink);
+}
+
+.json-section {
+    margin-top: 1rem;
+}
+
+.btn-toggle-json {
+    background-color: transparent;
+    color: var(--sky-blue);
+    border: 1px solid var(--sky-blue);
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+    .btn-toggle-json:hover {
+        background-color: rgba(131, 166, 206, 0.12);
+    }
+
+.json-box {
+    direction: ltr;
+    text-align: left;
+    background-color: var(--bg-main);
+    color: var(--light-pink);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 0.75rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    max-height: 360px;
+}
+
+.app-footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid rgba(131, 166, 206, 0.2);
+    padding: 1rem 0;
+    text-align: center;
+    color: var(--sky-blue);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .brand-title {
+        font-size: 1.55rem;
+    }
+
+    .flow-arrow {
+        display: none;
+    }
+
+    .flow-step {
+        width: 100%;
+    }
 }
