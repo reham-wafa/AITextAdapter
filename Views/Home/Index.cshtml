@@ -1,8 +1,120 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model AITextAdapter.Models.AIRequestViewModel
+@{
+    ViewData["Title"] = "معالجة النصوص بالذكاء الاصطناعي";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="card pattern-card">
+    <h2 class="section-title">كيف يعمل Adapter Design Pattern هنا؟</h2>
+    <p class="pattern-desc">
+        يتعامل النظام مع ثلاث خدمات خارجية مختلفة عبر واجهة موحدة واحدة (<code>IAIService</code>)، بحيث يمكن استبدال أي مزود خدمة دون تعديل المتحكم أو الواجهة.
+    </p>
+    <div class="flow-diagram">
+        <span class="flow-step">Client<br /><small>HomeController</small></span>
+        <span class="flow-arrow">←</span>
+        <span class="flow-step">Target Interface<br /><small>IAIService</small></span>
+        <span class="flow-arrow">←</span>
+        <span class="flow-step">Adapter<br /><small>Service Adapter</small></span>
+        <span class="flow-arrow">←</span>
+        <span class="flow-step">Adaptee<br /><small>External API</small></span>
+    </div>
+</section>
+
+<section class="card form-card">
+    <form asp-action="Index" method="post" id="processorForm">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label asp-for="Text" class="form-label">أدخل النص المراد معالجته:</label>
+            <textarea asp-for="Text" class="form-control textarea" rows="5" placeholder="اكتب نصاً بالعربية أو الإنجليزية هنا..."></textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="ServiceType" class="form-label">اختر الخدمة:</label>
+                <select asp-for="ServiceType" class="form-control" id="serviceSelect">
+                    <option value="sentiment">تحليل المشاعر (Sentiment Analysis - Gemini)</option>
+                    <option value="summarize">تلخيص النص (Summarization - Cohere)</option>
+                    <option value="translate">ترجمة النص (Translation - MyMemory)</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="targetLangGroup" style="display: none;">
+                <label asp-for="TargetLanguage" class="form-label">اللغة المستهدفة:</label>
+                <select asp-for="TargetLanguage" class="form-control">
+                    <option value="ar">العربية (Arabic)</option>
+                    <option value="en">الإنجليزية (English)</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">تنفيذ العملية</button>
+        <span id="loadingIndicator" class="loading-text" style="display: none;">جاري المعالجة والتواصل مع الخدمة...</span>
+    </form>
+</section>
+
+@if (Model?.Result != null)
+{
+    <section class="card result-card @(Model.Result.IsSuccess ? "result-success" : "result-error")">
+        <div class="result-header">
+            <h2 class="section-title">النتيجة</h2>
+            @if (!string.IsNullOrWhiteSpace(Model.Result.ProviderName))
+            {
+                <span class="provider-badge">المزود: @Model.Result.ProviderName</span>
+            }
+        </div>
+
+        @if (Model.Result.IsSuccess)
+        {
+            <div class="result-output">@Model.Result.Output</div>
+        }
+        else
+        {
+            <div class="error-box">@Model.Result.ErrorMessage</div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Result.RawJson))
+        {
+            <div class="json-section">
+                <button type="button" class="btn-toggle-json" id="toggleJsonBtn">إظهار / إخفاء الاستجابة الأصلية (JSON)</button>
+                <pre id="rawJsonBox" class="json-box" style="display: none;">@Model.Result.RawJson</pre>
+            </div>
+        }
+    </section>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+            const serviceSelect = document.getElementById('serviceSelect');
+            const targetLangGroup = document.getElementById('targetLangGroup');
+            const form = document.getElementById('processorForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const toggleJsonBtn = document.getElementById('toggleJsonBtn');
+            const rawJsonBox = document.getElementById('rawJsonBox');
+
+            function updateLanguageVisibility() {
+               
+1                targetLangGroup.style.display = serviceSelect.value === 'translate' ? 'block' : 'none';
+            }
+
+            if (serviceSelect && targetLangGroup) {
+                serviceSelect.addEventListener('change', updateLanguageVisibility);
+                updateLanguageVisibility();
+            }
+
+            if (form && submitBtn && loadingIndicator) {
+                form.addEventListener('submit', function () {
+                    submitBtn.disabled = true;
+                    loadingIndicator.style.display = 'inline-block';
+                });
+            }
+
+            if (toggleJsonBtn && rawJsonBox) {
+                toggleJsonBtn.addEventListener('click', function () {
+                    rawJsonBox.style.display = rawJsonBox.style.display === 'none' ? 'block' : 'none';
+                });
+            }
+        })();
+    </script>
+}
