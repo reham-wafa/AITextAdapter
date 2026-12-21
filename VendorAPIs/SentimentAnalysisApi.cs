@@ -22,7 +22,7 @@ namespace AITextAdapter.VendorAPIs
                 throw new InvalidOperationException("Gemini API key is missing in User Secrets.");
             }
 
-            var endpoint = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={_apiKey}";
+            var endpoint = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={_apiKey}";
 
             var prompt = "Analyze the sentiment of the following text (it may be Arabic or English). " +
                          "Respond ONLY with a valid JSON object containing exactly two properties: " +
