@@ -1,11 +1,29 @@
-﻿<main class="container main-content">
-    @RenderBody()
-</main>
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AI Text Processor</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="app-header">
+        <div class="container">
+            <h1 class="brand-title">AI Text Processor</h1>
+            <p class="brand-subtitle">تطبيق ويب لمعالجة النصوص باستخدام نمط المحول (Adapter Design Pattern)</p>
+        </div>
+    </header>
 
-<footer class="app-footer">
-    <div class="container">
-        <p>مشروع جامعي — فريق رهام وساره | ASP.NET Core MVC (.NET 9.0)</p>
-    </div>
-</footer>
+    <main class="container main-content">
+        @RenderBody()
+    </main>
 
-@await RenderSectionAsync("Scripts", required: false)
+    <footer class="app-footer">
+        <div class="container">
+            <p>مشروع جامعي — فريق رهام وساره | ASP.NET Core MVC (.NET 9.0)</p>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

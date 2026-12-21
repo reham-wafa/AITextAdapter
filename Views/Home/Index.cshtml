@@ -52,7 +52,7 @@
     </form>
 </section>
 
-@if (Model?.Result != null)
+@if (Model.Result != null)
 {
     <section class="card result-card @(Model.Result.IsSuccess ? "result-success" : "result-error")">
         <div class="result-header">
@@ -94,8 +94,7 @@
             const rawJsonBox = document.getElementById('rawJsonBox');
 
             function updateLanguageVisibility() {
-               
-1                targetLangGroup.style.display = serviceSelect.value === 'translate' ? 'block' : 'none';
+                targetLangGroup.style.display = serviceSelect.value === 'translate' ? 'block' : 'none';
             }
 
             if (serviceSelect && targetLangGroup) {
