@@ -1,10 +1,10 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>dc07226c-9390-429c-a7bc-f9508b1b6624</UserSecretsId>
+    <UserSecretsId>895a103d-c942-4385-bb90-d0fadc9d912b</UserSecretsId>
   </PropertyGroup>
 
 </Project>
